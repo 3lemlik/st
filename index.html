@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="app-build" content="2026.11.29-6">
+<meta name="app-build" content="2026.11.29-7">
 <title>AM STUDY</title>
 <meta name="description" content="تلخيص ملازم وأسئلة وبطاقات مراجعة ومساعدة بالبحوث لطلاب الهندسة والتصميم">
 <meta name="theme-color" content="#0b0c10">
@@ -568,9 +568,7 @@ body.noscroll{overflow:hidden}
    <div id="cfgWarn" class="cfgwarn hide">لحد الآن ما تعبّت إعدادات Firebase والـ Worker داخل الملف (CONFIG).</div>
    <div id="authForms">
     <div class="tabs"><button data-ltab="in" class="on">تسجيل دخول</button><button data-ltab="up">حساب جديد</button></div>
-    <button class="gbtn" id="gBtn"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.2-.1-2.4-.4-3.5Z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7Z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A12 12 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44Z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.4-.4-3.5Z"/></svg>دخول بحساب Google</button>
-    <div class="appnote hide" id="appNote"><svg class="i"><use href="#i-info"/></svg><div>التطبيق المنصّب بالآيفون ما يشارك تسجيل الدخول ويا سفاري، وGoogle ما يكمّل بداخله. <b>سجّل هنا بالإيميل والرمز.</b><br>إذا حسابك مسوّى بـ Google: اكتب نفس إيميلك ودوس <b>نسيت الرمز؟</b> حتى تسويله رمز، وبعدها ادخل بيه.</div></div>
-    <div class="or" id="orLine">أو بالإيميل</div>
+    <div class="appnote hide" id="appNote"><svg class="i"><use href="#i-info"/></svg><div>التطبيق ما يشارك تسجيل الدخول ويا المتصفح، فسجّل دخولك هنا مرة وحدة.</div></div>
     <form id="lform" autocomplete="on" onsubmit="return false">
      <label class="field hide" id="fName"><span>اسمك</span><input class="inp" id="lName" autocomplete="name" placeholder="مثلاً: حسين علي"></label>
      <label class="field"><span>الإيميل</span><input class="inp" id="lEmail" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@gmail.com"></label>
@@ -864,12 +862,12 @@ async function api(path, opt = {}) {
 
 // تسجيل الدخول
 let ltab = "in";
-function lbusy(on) { $("#lbar").classList.toggle("on", on); $("#lBtn").disabled = on; $("#gBtn").disabled = on; }
+function lbusy(on) { $("#lbar").classList.toggle("on", on); $("#lBtn").disabled = on; }
 function authErr(e) {
   const c = (e && e.code) || "";
   const m = {
-    "auth/invalid-email": "الإيميل مو صحيح", "auth/user-not-found": "ماكو حساب بهالإيميل", "auth/wrong-password": "الرمز غلط", "auth/invalid-credential": "الإيميل أو الرمز غلط",
-    "auth/invalid-login-credentials": "الإيميل أو الرمز غلط", "auth/email-already-in-use": "هالإيميل مسجّل من قبل، سوّي دخول", "auth/weak-password": "الرمز ضعيف، خلّيه 6 أحرف أو أكثر",
+    "auth/invalid-email": "الإيميل مو صحيح", "auth/user-not-found": "ماكو حساب بهالإيميل", "auth/wrong-password": "الرمز غلط", "auth/invalid-credential": "الإيميل أو الرمز غلط. إذا جنت تدخل بـ Google قبل، دوس «نسيت الرمز؟» وسوّي رمز",
+    "auth/invalid-login-credentials": "الإيميل أو الرمز غلط. إذا جنت تدخل بـ Google قبل، دوس «نسيت الرمز؟» وسوّي رمز", "auth/email-already-in-use": "هالإيميل مسجّل من قبل، سوّي دخول", "auth/weak-password": "الرمز ضعيف، خلّيه 6 أحرف أو أكثر",
     "auth/too-many-requests": "محاولات هواية، انتظر شوية وجرّب", "auth/network-request-failed": "ماكو نت أو النت ضعيف", "auth/popup-closed-by-user": "سدّيت نافذة Google قبل ما تكمّل",
   };
   return m[c] || (e && e.message) || "صار خطأ";
@@ -898,16 +896,6 @@ $("#lform").addEventListener("submit", async (ev) => {
     }
   } catch (e) { lbusy(false); shakeInp($("#lPass")); toast(authErr(e), "bad"); }
 });
-$("#gBtn").onclick = async () => {
-  if (!fauth) return toast("لازم تعبّي CONFIG أول", "bad");
-  const p = new firebase.auth.GoogleAuthProvider();
-  lbusy(true);
-  try { await fauth.signInWithPopup(p); }
-  catch (e) {
-    if (/popup-blocked|operation-not-supported|web-storage/.test(e.code || "")) { try { await fauth.signInWithRedirect(p); return; } catch (e2) { e = e2; } }
-    lbusy(false); toast(authErr(e), "bad");
-  }
-};
 $("#forgot").onclick = async (ev) => {
   ev.preventDefault();
   const email = $("#lEmail").value.trim();
@@ -929,7 +917,7 @@ function showLogin(mode) {
   $("#authForms").classList.toggle("hide", mode === "verify"); $("#verifyBox").classList.toggle("hide", mode !== "verify");
   if (mode === "verify") $("#vEmail").textContent = fauth.currentUser.email;
   const iosApp = isIOS() && isStandalone();
-  $("#gBtn").classList.toggle("hide", iosApp); $("#orLine").classList.toggle("hide", iosApp); $("#appNote").classList.toggle("hide", !iosApp);
+  $("#appNote").classList.toggle("hide", !iosApp);
   lbusy(false);
 }
 
@@ -1518,7 +1506,7 @@ function openInstall(fromMenu) {
     <div class="steps"><div class="st"><span class="nb">1</span>${shareIco}<span>دوس زر <b>المشاركة</b>، بسفاري تلگاه جوة بنص الشريط</span></div>
     <div class="st"><span class="nb">2</span><svg class="i" style="color:var(--info)"><use href="#i-plus"/></svg><span>انزل واختار <b>إضافة إلى الشاشة الرئيسية</b></span></div>
     <div class="st"><span class="nb">3</span><svg class="i" style="color:var(--info)"><use href="#i-home"/></svg><span>دوس <b>إضافة</b>، وافتح الموقع من أيقونته</span></div></div>
-    <div class="warnbox" style="margin:0">${ic("i-info")}<div style="font-size:12.5px">بالتطبيق راح تحتاج تسجّل دخول مرة وحدة بالإيميل والرمز. إذا دخلت هسه بـ Google، دوس "نسيت الرمز؟" بالتطبيق وسوّي رمز لنفس إيميلك.</div></div>`;
+    <div class="warnbox" style="margin:0">${ic("i-info")}<div style="font-size:12.5px">بعد التنصيب افتح التطبيق وسجّل دخولك مرة وحدة بنفس الإيميل والرمز.</div></div>`;
   else body = `<p class="muted" style="margin:0 0 10px">افتح قائمة المتصفح (النقاط الثلاث) واختار <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>.</p>`;
   openSheet(`<h2>نصّب تطبيق AM STUDY <button class="ibtn" onclick="closeSheet()">${ic("i-x")}</button></h2>${body}<button class="btn ghost block" style="margin-top:8px" onclick="closeSheet()">بعدين</button>`);
   const g = $("#instGo"); if (g) g.onclick = async () => { const ev = installEvt; if (!ev) return; ev.prompt(); try { await ev.userChoice; } catch (e) {} installEvt = null; closeSheet(); };
