@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="app-build" content="2026.11.29-2">
+<meta name="app-build" content="2026.11.29-3">
 <title>AM STUDY</title>
 <meta name="description" content="تلخيص ملازم وأسئلة وبطاقات مراجعة ومساعدة بالبحوث لطلاب الهندسة والتصميم">
 <meta name="theme-color" content="#0b0c10">
@@ -1286,7 +1286,7 @@ function chatLeftText() { const adm = S.me.user.admin, l = leftFor("chat"); $("#
 function openChat() { chatLeftText(); renderChat(); renderChatFiles(); setTimeout(() => { if (innerWidth > 900) $("#chatIn").focus(); }, 200); }
 function msgHTML(m, i) {
   if (m.role === "user") return `<div class="msg u">${m.att && m.att.length ? `<div class="att">${m.att.map((n) => `<span class="pill">${ic("i-clip")}${esc(n)}</span>`).join("")}</div>` : ""}${esc(m.text)}</div>`;
-  return `<div class="msg a ${m.err ? "err" : ""}"><div class="lg"><svg><use href="#i-logo"/></svg></div><div class="bd">${m.err ? `<div>${esc(m.text)}</div><div class="ma"><button data-cretry>${ic("i-refresh")}جرّب مرة ثانية</button></div>` : `<div class="md">${md(m.text)}</div>${m.live ? "" : `<div class="ma"><button data-ccopy="${i}">${ic("i-copy")}نسخ</button></div>`}`}</div></div>`;
+  return `<div class="msg a ${m.err ? "err" : ""}"><div class="lg"><svg><use href="#i-logo"/></svg></div><div class="bd">${m.err ? `<div>${esc(m.text)}</div><div class="ma"><button data-cretry>${ic("i-refresh")}جرّب مرة ثانية</button></div>` : `${m.live && !m.text ? `<div class="status"><span class="dot"></span><span>جاي يفكر</span></div>` : `<div class="md">${md(m.text)}</div>`}${m.live ? "" : `<div class="ma"><button data-ccopy="${i}">${ic("i-copy")}نسخ</button></div>`}`}</div></div>`;
 }
 function renderChat() {
   const log = $("#chatLog");
