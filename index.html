@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="app-build" content="2026.11.29-5">
+<meta name="app-build" content="2026.11.29-6">
 <title>AM STUDY</title>
 <meta name="description" content="تلخيص ملازم وأسئلة وبطاقات مراجعة ومساعدة بالبحوث لطلاب الهندسة والتصميم">
 <meta name="theme-color" content="#0b0c10">
@@ -892,7 +892,6 @@ $("#lform").addEventListener("submit", async (ev) => {
     if (ltab === "up") {
       const c = await fauth.createUserWithEmailAndPassword(email, pass);
       await c.user.updateProfile({ displayName: name });
-      try { await c.user.sendEmailVerification(); } catch (e) {}
       LS.set("pendingName", name);
     } else {
       await fauth.signInWithEmailAndPassword(email, pass);
