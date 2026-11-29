@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="app-build" content="2026.11.29-4">
+<meta name="app-build" content="2026.11.29-5">
 <title>AM STUDY</title>
 <meta name="description" content="تلخيص ملازم وأسئلة وبطاقات مراجعة ومساعدة بالبحوث لطلاب الهندسة والتصميم">
 <meta name="theme-color" content="#0b0c10">
@@ -403,6 +403,8 @@ html[data-theme="light"] .md h3{color:var(--accent)}
 .chat-note{font-size:11.5px;color:var(--faint);text-align:center;padding:6px 8px 0;line-height:1.5}
 .chat-note b{color:var(--warn);font-weight:600}
 #app[data-page="chat"] .foot-credit{display:none}
+.appnote{display:flex;gap:10px;align-items:flex-start;text-align:start;background:rgba(var(--acc-rgb),.08);border:1px solid rgba(var(--acc-rgb),.3);border-radius:12px;padding:12px;margin-bottom:14px;font-size:13.5px;line-height:1.75}
+.appnote svg{width:18px;height:18px;flex:none;margin-top:3px;color:var(--accent2)}
 /* install + rules sheet */
 .steps{display:flex;flex-direction:column;gap:10px;margin:6px 0 16px}
 .steps .st{display:flex;gap:12px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
@@ -567,7 +569,8 @@ body.noscroll{overflow:hidden}
    <div id="authForms">
     <div class="tabs"><button data-ltab="in" class="on">تسجيل دخول</button><button data-ltab="up">حساب جديد</button></div>
     <button class="gbtn" id="gBtn"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.2-.1-2.4-.4-3.5Z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7Z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A12 12 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44Z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.2-.1-2.4-.4-3.5Z"/></svg>دخول بحساب Google</button>
-    <div class="or">أو بالإيميل</div>
+    <div class="appnote hide" id="appNote"><svg class="i"><use href="#i-info"/></svg><div>التطبيق المنصّب بالآيفون ما يشارك تسجيل الدخول ويا سفاري، وGoogle ما يكمّل بداخله. <b>سجّل هنا بالإيميل والرمز.</b><br>إذا حسابك مسوّى بـ Google: اكتب نفس إيميلك ودوس <b>نسيت الرمز؟</b> حتى تسويله رمز، وبعدها ادخل بيه.</div></div>
+    <div class="or" id="orLine">أو بالإيميل</div>
     <form id="lform" autocomplete="on" onsubmit="return false">
      <label class="field hide" id="fName"><span>اسمك</span><input class="inp" id="lName" autocomplete="name" placeholder="مثلاً: حسين علي"></label>
      <label class="field"><span>الإيميل</span><input class="inp" id="lEmail" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@gmail.com"></label>
@@ -915,12 +918,19 @@ $("#forgot").onclick = async (ev) => {
 $("#vDone").onclick = async () => { lbusy(true); try { await fauth.currentUser.reload(); await fauth.currentUser.getIdToken(true); await boot(fauth.currentUser); } catch (e) { toast(authErr(e), "bad"); } lbusy(false); };
 $("#vResend").onclick = async () => { try { await fauth.currentUser.sendEmailVerification(); toast("انرسل مرة ثانية", "ok"); } catch (e) { toast(authErr(e), "bad"); } };
 $("#vOut").onclick = () => fauth.signOut();
+// من يرجع من الإيميل بعد ما فعّل، نتأكد لوحدنا
+document.addEventListener("visibilitychange", async () => {
+  if (document.visibilityState !== "visible" || $("#verifyBox").classList.contains("hide") || !fauth || !fauth.currentUser) return;
+  try { await fauth.currentUser.reload(); if (fauth.currentUser.emailVerified) { lbusy(true); await fauth.currentUser.getIdToken(true); await boot(fauth.currentUser); } } catch (e) {} lbusy(false);
+});
 
 function showLogin(mode) {
   $("#app").classList.add("hide"); $("#login").classList.remove("hide");
   $("#cfgWarn").classList.toggle("hide", cfgOk);
   $("#authForms").classList.toggle("hide", mode === "verify"); $("#verifyBox").classList.toggle("hide", mode !== "verify");
   if (mode === "verify") $("#vEmail").textContent = fauth.currentUser.email;
+  const iosApp = isIOS() && isStandalone();
+  $("#gBtn").classList.toggle("hide", iosApp); $("#orLine").classList.toggle("hide", iosApp); $("#appNote").classList.toggle("hide", !iosApp);
   lbusy(false);
 }
 
@@ -1508,7 +1518,8 @@ function openInstall(fromMenu) {
   else if (isIOS()) body = `<p class="muted" style="margin:0 0 10px">بالآيفون التنصيب يصير من المتصفح نفسه، 3 خطوات بس:</p>
     <div class="steps"><div class="st"><span class="nb">1</span>${shareIco}<span>دوس زر <b>المشاركة</b>، بسفاري تلگاه جوة بنص الشريط</span></div>
     <div class="st"><span class="nb">2</span><svg class="i" style="color:var(--info)"><use href="#i-plus"/></svg><span>انزل واختار <b>إضافة إلى الشاشة الرئيسية</b></span></div>
-    <div class="st"><span class="nb">3</span><svg class="i" style="color:var(--info)"><use href="#i-home"/></svg><span>دوس <b>إضافة</b>، وافتح الموقع من أيقونته</span></div></div>`;
+    <div class="st"><span class="nb">3</span><svg class="i" style="color:var(--info)"><use href="#i-home"/></svg><span>دوس <b>إضافة</b>، وافتح الموقع من أيقونته</span></div></div>
+    <div class="warnbox" style="margin:0">${ic("i-info")}<div style="font-size:12.5px">بالتطبيق راح تحتاج تسجّل دخول مرة وحدة بالإيميل والرمز. إذا دخلت هسه بـ Google، دوس "نسيت الرمز؟" بالتطبيق وسوّي رمز لنفس إيميلك.</div></div>`;
   else body = `<p class="muted" style="margin:0 0 10px">افتح قائمة المتصفح (النقاط الثلاث) واختار <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>.</p>`;
   openSheet(`<h2>نصّب تطبيق AM STUDY <button class="ibtn" onclick="closeSheet()">${ic("i-x")}</button></h2>${body}<button class="btn ghost block" style="margin-top:8px" onclick="closeSheet()">بعدين</button>`);
   const g = $("#instGo"); if (g) g.onclick = async () => { const ev = installEvt; if (!ev) return; ev.prompt(); try { await ev.userChoice; } catch (e) {} installEvt = null; closeSheet(); };
