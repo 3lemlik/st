@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="app-build" content="2026.11.29-3">
+<meta name="app-build" content="2026.11.29-4">
 <title>AM STUDY</title>
 <meta name="description" content="تلخيص ملازم وأسئلة وبطاقات مراجعة ومساعدة بالبحوث لطلاب الهندسة والتصميم">
 <meta name="theme-color" content="#0b0c10">
@@ -344,42 +344,100 @@ html[data-theme="light"] .md h3{color:var(--accent)}
 .foot-credit b{color:var(--dim)}
 
 /* chat */
-.chat{display:flex;flex-direction:column;height:calc(100vh - 88px);padding:0;overflow:hidden}
-.chat-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
-.chat-head h1{font-size:20px;margin:0}
-.chat-log{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth}
-.msg{max-width:100%;min-width:0}
-.msg.u{align-self:flex-end;max-width:min(560px,86%);background:var(--accent-soft);border:1px solid rgba(var(--acc-rgb),.25);padding:10px 14px;border-radius:16px 16px 4px 16px;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat{display:flex;flex-direction:column;height:calc(100vh - 60px);max-width:920px;margin:0 auto;padding:0;overflow:hidden}
+.chat-head{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex:none}
+.chat-head .ttl{flex:1;min-width:0;display:flex;align-items:center;gap:10px}
+.chat-head .ttl .lg{width:36px;height:36px;border-radius:11px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;flex:none}
+.chat-head .ttl .lg svg{width:24px;height:24px}
+.chat-head .ttl b{display:block;font-family:var(--fd);font-size:16px;line-height:1.3}
+.chat-head .ttl small{display:block;font-size:12px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-head .back{display:none}
+.chat-log{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:18px 16px 8px;display:flex;flex-direction:column;gap:12px;position:relative}
+.msg{max-width:100%;min-width:0;animation:msgin .22s ease-out both}
+@keyframes msgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.msg.u{align-self:flex-end;max-width:82%;background:var(--accent);color:var(--accent-ink);padding:9px 14px;border-radius:18px 18px 18px 6px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;line-height:1.75}
 .msg.u .att{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-.msg.a{display:flex;gap:10px;align-items:flex-start}
-.msg.a .lg{width:30px;height:30px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;flex:none}
-.msg.a .lg svg{width:20px;height:20px}
-.msg.a .bd{flex:1;min-width:0}
+.msg.u .att .pill{background:rgba(255,255,255,.18);color:inherit}
+.msg.a{align-self:stretch;display:flex;gap:10px;align-items:flex-start}
+.msg.a .lg{width:28px;height:28px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;flex:none;margin-top:2px}
+.msg.a .lg svg{width:18px;height:18px}
+.msg.a .bd{flex:1;min-width:0;background:var(--panel2);border:1px solid var(--line);border-radius:6px 18px 18px 18px;padding:10px 14px}
 .msg.a .md{font-size:15px;line-height:1.9}
-.msg.a .ma{display:flex;gap:6px;margin-top:4px;opacity:.75}
-.msg.a .ma button{font-size:12px;color:var(--faint);display:inline-flex;gap:4px;align-items:center;padding:3px 6px;border-radius:6px}
-.msg.a .ma button:hover{color:var(--ink);background:var(--panel2)}
-.msg.a .ma svg{width:14px;height:14px}
-.msg.err .bd{color:var(--bad)}
-.chat-empty{margin:auto;text-align:center;max-width:460px;padding:10px}
-.chat-empty .core{width:90px;height:90px;margin-bottom:10px}
-.chat-empty p{color:var(--dim);margin:4px 0 14px}
-.sugg{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-.sugg button{padding:8px 12px;border-radius:12px;background:var(--panel2);border:1px solid var(--line2);font-size:13.5px;text-align:right;line-height:1.5}
-.sugg button:hover{border-color:rgba(var(--acc-rgb),.45)}
-.chat-files{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px}
+.msg.a .md>:last-child{margin-bottom:0}
+.msg.a .ma{display:flex;gap:4px;margin:6px -6px -4px}
+.msg.a .ma button{font-size:12.5px;color:var(--faint);display:inline-flex;gap:5px;align-items:center;min-height:34px;padding:0 8px;border-radius:8px}
+.msg.a .ma button:active{background:var(--panel3)}
+.msg.a .ma svg{width:15px;height:15px}
+.msg.err .bd{border-color:rgba(242,89,106,.35);background:rgba(242,89,106,.07)}
+.msg .flagnote{display:flex;gap:6px;align-items:center;margin-top:8px;font-size:12.5px;color:var(--bad)}
+.msg .flagnote svg{width:15px;height:15px}
+.typing{display:inline-flex;gap:5px;align-items:center;height:22px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--dim);animation:typ 1.2s infinite ease-in-out}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes typ{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:1;transform:translateY(-4px)}}
+.chat-empty{margin:auto;text-align:center;width:100%;max-width:520px;padding:6px 4px}
+.chat-empty .core{width:84px;height:84px;margin-bottom:8px}
+.chat-empty h2{justify-content:center;margin-bottom:4px}
+.chat-empty p{color:var(--dim);margin:0 0 14px;font-size:14px}
+.sugg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sugg button{min-height:52px;padding:10px 12px;border-radius:14px;background:var(--panel2);border:1px solid var(--line2);font-size:13.5px;text-align:right;line-height:1.5;transition:border-color .2s,background .2s}
+.sugg button:active{background:var(--accent-soft)}
+.tobottom{position:sticky;bottom:6px;align-self:center;width:40px;height:40px;border-radius:50%;background:var(--panel3);border:1px solid var(--line2);display:grid;place-items:center;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s;flex:none}
+.tobottom.on{opacity:1;pointer-events:auto}
+.tobottom svg{transform:rotate(-90deg)}
+.composer{flex:none;padding:8px 12px calc(10px + var(--kbpad,0px));border-top:1px solid var(--line);background:var(--panel)}
+.chat-files{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
 .chat-files:empty{display:none}
-.chat-files .chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line2);border-radius:999px;padding:4px 6px 4px 10px;font-size:12.5px;max-width:220px}
+.chat-files .chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line2);border-radius:999px;padding:4px 4px 4px 10px;font-size:12.5px;max-width:200px;flex:none}
 .chat-files .chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chat-files .chip button{color:var(--faint);display:grid;place-items:center}
+.chat-files .chip button{color:var(--faint);width:28px;height:28px;display:grid;place-items:center;border-radius:50%}
 .chat-files .chip svg{width:14px;height:14px}
-.chat-bar{display:flex;align-items:flex-end;gap:8px;padding:12px 14px calc(12px);border-top:1px solid var(--line)}
-.chat-bar textarea{flex:1;min-height:46px;max-height:160px;resize:none;padding:11px 14px;line-height:1.6}
-.chat-bar .ibtn{width:46px;height:46px;border-radius:12px}
-.chat-bar .send{background:var(--accent);color:var(--accent-ink);border-color:transparent}
-.chat-bar .send[disabled]{opacity:.4}
-.chat-note{font-size:11.5px;color:var(--faint);text-align:center;padding:0 14px 8px}
+.cbox{display:flex;align-items:flex-end;gap:6px;background:var(--panel2);border:1px solid var(--line2);border-radius:24px;padding:4px;transition:border-color .2s,box-shadow .2s}
+.cbox:focus-within{border-color:rgba(var(--acc-rgb),.55);box-shadow:0 0 0 3px var(--accent-soft)}
+.cbox textarea{flex:1;min-width:0;border:0;background:none;outline:none;resize:none;font-size:16px;line-height:1.55;padding:9px 6px;max-height:140px;min-height:42px}
+.cbox .cb{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--dim);transition:background .15s,transform .15s,opacity .15s}
+.cbox .cb:active{transform:scale(.9);background:var(--panel3)}
+.cbox .send{background:var(--accent);color:var(--accent-ink)}
+.cbox .send:disabled{opacity:.35}
+.cbox .send svg{transform:scaleX(-1)}
+.chat-note{font-size:11.5px;color:var(--faint);text-align:center;padding:6px 8px 0;line-height:1.5}
+.chat-note b{color:var(--warn);font-weight:600}
 #app[data-page="chat"] .foot-credit{display:none}
+/* install + rules sheet */
+.steps{display:flex;flex-direction:column;gap:10px;margin:6px 0 16px}
+.steps .st{display:flex;gap:12px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px}
+.steps .st .nb{width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent2);display:grid;place-items:center;font-family:var(--fm);font-weight:700;flex:none}
+.steps .st svg{width:22px;height:22px;color:var(--info);flex:none}
+.rules{display:flex;flex-direction:column;gap:8px;margin:4px 0 16px;padding:0;list-style:none}
+.rules li{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.7}
+.rules li svg{width:18px;height:18px;flex:none;margin-top:3px}
+/* report */
+.rbtn{display:inline-flex;align-items:center;gap:6px}
+.side .repbtn{display:flex;align-items:center;gap:10px;height:40px;padding:0 12px;border-radius:10px;color:var(--faint);font-size:13.5px;margin-bottom:8px}
+.side .repbtn:hover{background:var(--panel2);color:var(--ink)}
+.nbadge{min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--bad);color:#fff;font-family:var(--fm);font-size:11px;display:inline-grid;place-items:center;margin-inline-start:auto}
+.rep-list{display:flex;flex-direction:column;gap:10px}
+.rep{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--panel2)}
+.rep.cheat{border-inline-start:3px solid var(--bad)}
+.rep .rh{display:flex;align-items:center;gap:10px;margin-bottom:8px;min-width:0}
+.rep .rh .t{flex:1;min-width:0}
+.rep .rh .t b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rep .rh .t small{display:block;color:var(--faint);font-size:12px;direction:ltr;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rep .rm{font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.rep .rq{margin-top:8px;font-size:13px;color:var(--dim);background:var(--panel);border-radius:8px;padding:8px 10px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:160px;overflow:auto}
+.rep .ra{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.rtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.rtabs button{height:36px;padding:0 14px;border-radius:999px;background:var(--panel2);border:1px solid var(--line2);font-size:13.5px;color:var(--dim);display:inline-flex;align-items:center;gap:6px}
+.rtabs button.on{background:var(--accent-soft);border-color:rgba(var(--acc-rgb),.45);color:var(--ink);font-weight:600}
+.admin-alert{display:flex;align-items:center;gap:10px;background:rgba(242,89,106,.08);border:1px solid rgba(242,89,106,.3);border-radius:12px;padding:12px 14px;margin-bottom:16px;cursor:pointer}
+.admin-alert svg{color:var(--bad)}
+/* touch polish */
+button,.tool,.nav button,.bnav button,.mlist button,.seg button,.depts button{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.btn,.ibtn,.seg button,.mlist button,.depts button,.tabs button,.mini-tabs button,.rtabs button{transition:transform .12s,background .2s,border-color .2s,opacity .2s}
+.btn:active,.ibtn:active,.seg button:active,.mlist button:active,.depts button:active,.tool:active,.hit:active{transform:scale(.97)}
+body.noscroll{overflow:hidden}
+.sheet{overscroll-behavior:contain;touch-action:pan-y}
+@media (hover:none){.tool:hover{transform:none;border-color:var(--line)}.nav button:hover{background:none}}
 
 /* ---------- phone ---------- */
 @media (max-width:900px){
@@ -404,9 +462,18 @@ html[data-theme="light"] .md h3{color:var(--accent)}
  .tgrid{grid-template-columns:minmax(0,1fr)}
  .tgrid .left{position:static;max-height:none;overflow:visible}
  .out{min-height:200px}
- .chat{height:calc(100dvh - 150px - var(--sat) - var(--sab));border-radius:14px}
- #app[data-page="chat"] main{padding-bottom:calc(84px + var(--sab))}
- .chat-head{padding:10px 14px}.chat-log{padding:14px}
+ #app[data-page="chat"] .topbar,#app[data-page="chat"] .bnav{display:none}
+ #app[data-page="chat"] main{padding:0}
+ #p-chat.on{position:fixed;left:0;right:0;top:var(--vvt,0px);height:var(--vvh,100dvh);z-index:35;background:var(--void)}
+ #p-chat .chat{height:100%;max-width:none;border:0;border-radius:0;box-shadow:none;padding-top:var(--sat)}
+ #p-chat .chat.br::before,#p-chat .chat.br::after{display:none}
+ .chat-head{padding:8px 10px}
+ .chat-head .back{display:grid}
+ .chat-log{padding:14px 12px 6px}
+ .composer{padding:8px 10px calc(8px + var(--sab))}
+ body.kb .composer{padding-bottom:8px}
+ .inp{font-size:16px}
+ .bnav button{min-height:52px;justify-content:center}
  .tool{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:12px;row-gap:3px;align-items:start}
  .tool .ico{grid-row:1/4;width:44px;height:44px}
  .tool b{font-size:15.5px}.tool p{font-size:13px}
@@ -528,6 +595,7 @@ html[data-theme="light"] .md h3{color:var(--accent)}
   <button class="cta" data-go="summary"><svg class="i"><use href="#i-bolt"/></svg>لخّص ملزمة</button>
   <nav class="nav" id="sideNav"></nav>
   <div class="grow"></div>
+  <button class="repbtn" data-act="report"><svg class="i"><use href="#i-warn"/></svg>بلّغ عن مشكلة</button>
   <div class="quota">
    <div class="row"><span>باقيلك اليوم</span><span class="num faint" id="qDay"></span></div>
    <div class="row" style="margin-top:4px"><span class="big num" id="qLeft">-</span><span id="qOf"></span></div>
@@ -590,6 +658,7 @@ html[data-theme="light"] .md h3{color:var(--accent)}
      <div class="runbar">
       <button class="btn pri block" id="runBtn" style="height:50px;font-size:15.5px"><svg class="i"><use href="#i-bolt"/></svg><span id="runT">ابدأ</span></button>
       <div class="left-n" id="runLeft"></div>
+      <div class="left-n" style="font-size:11.5px">للدراسة بس، ومحاولات الغش بالامتحانات تنرصد وتوصل لإدارة الكلية.</div>
      </div>
     </div>
     <div class="card br out" id="outCard">
@@ -607,17 +676,20 @@ html[data-theme="light"] .md h3{color:var(--accent)}
   <section class="page" id="p-chat">
    <div class="card br chat">
     <div class="chat-head">
-     <div style="min-width:0"><span class="eyebrow">02 CHAT</span><h1>دردشة</h1></div>
-     <div style="display:flex;gap:8px;align-items:center"><span class="pill acc" id="chatLeft"></span><button class="btn tint sm" id="chatNew"><svg class="i"><use href="#i-plus"/></svg>محادثة جديدة</button></div>
+     <button class="ibtn back" data-go="home" title="رجوع"><svg class="i"><use href="#i-right"/></svg></button>
+     <div class="ttl"><span class="lg"><svg><use href="#i-logo"/></svg></span><div style="min-width:0"><b>دردشة</b><small id="chatLeft"></small></div></div>
+     <button class="ibtn" id="chatNew" title="محادثة جديدة"><svg class="i"><use href="#i-plus"/></svg></button>
     </div>
     <div class="chat-log" id="chatLog"></div>
-    <div class="chat-files" id="chatFiles"></div>
-    <div class="chat-bar">
-     <button class="ibtn" id="chatAtt" title="أرفق ملزمة أو صورة"><svg class="i"><use href="#i-clip"/></svg></button>
-     <textarea class="inp" id="chatIn" rows="1" maxlength="6000" placeholder="اكتب سؤالك"></textarea>
-     <button class="ibtn send" id="chatSend" title="دز"><svg class="i"><use href="#i-send"/></svg></button>
+    <div class="composer">
+     <div class="chat-files" id="chatFiles"></div>
+     <div class="cbox">
+      <button class="cb" id="chatAtt" title="أرفق ملزمة أو صورة"><svg class="i"><use href="#i-clip"/></svg></button>
+      <textarea id="chatIn" rows="1" maxlength="6000" placeholder="اكتب سؤالك" enterkeyhint="send"></textarea>
+      <button class="cb send" id="chatSend" title="دز" disabled><svg class="i"><use href="#i-send"/></svg></button>
+     </div>
+     <div class="chat-note">للدراسة بس. <b>محاولات الغش بالامتحانات تنرصد وتوصل لإدارة الكلية.</b></div>
     </div>
-    <div class="chat-note">راجع المعلومات المهمة، الجواب ممكن يغلط أحياناً</div>
     <input type="file" id="chatFileIn" accept="application/pdf,image/*" multiple hidden>
    </div>
   </section>
@@ -633,6 +705,12 @@ html[data-theme="light"] .md h3{color:var(--accent)}
   <section class="page" id="p-admin">
    <div class="ph" style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap"><div><span class="eyebrow">10 ADMIN</span><h1>لوحة الأدمن</h1><p>استخدام الطلاب، المفاتيح، والحدود.</p></div><button class="btn ghost sm" id="aRefresh"><svg class="i"><use href="#i-refresh"/></svg>تحديث</button></div>
    <div class="stats stag" id="aStats"></div>
+   <div class="card br" style="margin-top:14px">
+    <h2><span>البلاغات</span><button class="btn ghost sm" id="rDone">المنتهية</button></h2>
+    <div class="rtabs" id="rTabs"><button data-rk="bug" class="on">مشاكل <span class="num" id="rnBug"></span></button><button data-rk="cheat">اشتباه غش <span class="num" id="rnCheat"></span></button></div>
+    <p class="faint" id="rHint" style="font-size:12.5px;margin:-4px 0 10px" hidden>هذا اشتباه من النظام. اقرا سؤال الطالب بنفسك وتأكد قبل ما تبلّغ إدارة الكلية.</p>
+    <div class="rep-list" id="rList"></div>
+   </div>
    <div class="agrid">
     <div class="card br chart"><h2>آخر 14 يوم</h2><div id="aChart"></div></div>
     <div class="card br"><h2><span>المفاتيح</span><span class="pill num" id="aKeysN"></span></h2><div class="tscroll"><table class="tbl" id="aKeys"></table></div><p class="faint" style="font-size:12px;margin:10px 0 0">المفاتيح تنضاف من Cloudflare (GEMINI_KEYS) ومحد يشوفها غيرك. «مرتاح» = خلص حده مؤقتاً والسيرفر يستخدم غيره.</p></div>
@@ -863,6 +941,7 @@ async function boot(user) {
   LS.set("pendingName", "");
   enterApp();
   if (!S.me.user.dept) setTimeout(() => openDept(true), 500);
+  else setTimeout(() => maybeInstall(), 900);
 }
 
 function enterApp() {
@@ -894,7 +973,8 @@ function renderQuota() {
   $("#hLeft").innerHTML = adm ? "أدمن، بلا حدود" : `باقيلك اليوم <b class="num">${l}</b> من <span class="num">${tot}</span>`;
   // announcement
   const a = m.settings.announcement;
-  $("#annBox").innerHTML = (a || !m.settings.enabled) ? `<div class="ann">${ic("i-info")}<div>${!m.settings.enabled ? "<b>الموقع متوقف مؤقتاً.</b> " : ""}${esc(a)}</div></div>` : "";
+  renderRepBadges();
+  $("#annBox").innerHTML = (repCount() ? `<div class="admin-alert" data-go="admin">${ic("i-warn")}<div>عندك <b class="num">${repCount()}</b> بلاغ جديد، دوس حتى تشوفها.</div></div>` : "") + ((a || !m.settings.enabled) ? `<div class="ann">${ic("i-info")}<div>${!m.settings.enabled ? "<b>الموقع متوقف مؤقتاً.</b> " : ""}${esc(a)}</div></div>` : "");
   renderTools();
   if (S.tool) renderRunBar();
 }
@@ -943,7 +1023,7 @@ function go(id, first) {
 document.addEventListener("click", (e) => {
   const g = e.target.closest("[data-go]"); if (g) { e.preventDefault(); go(g.dataset.go); return; }
   const m = e.target.closest("[data-modetog]"); if (m) { const cur = document.documentElement.getAttribute("data-theme"); setMode(cur === "light" ? "dark" : "light"); return; }
-  const a = e.target.closest("[data-act]"); if (a) { if (a.dataset.act === "more") openMore(); if (a.dataset.act === "settings") openSettings(); }
+  const a = e.target.closest("[data-act]"); if (a) { if (a.dataset.act === "more") openMore(); if (a.dataset.act === "settings") openSettings(); if (a.dataset.act === "report") openReport({ page: S.page }); if (a.dataset.act === "install") openInstall(true); }
 });
 
 // صفحة الخدمة
@@ -1039,7 +1119,7 @@ function renderFiles() {
 }
 
 // التشغيل والبث
-$("#runBtn").onclick = () => { if (S.running) { S.running.abort(); return; } run(); };
+$("#runBtn").onclick = () => { if (S.running) { S.running.abort(); return; } needRules(run); };
 async function run() {
   const id = S.tool, t = TOOLS[id];
   const text = S.inMode === "text" ? $("#txtIn").value.trim() : "";
@@ -1110,7 +1190,7 @@ function streamOut(t, acc) {
     const sc = $("#outBody .scan"); if (sc) sc.remove();
     st.textContent = "جاي يكتب";
     const live = $("#mdLive"); live.setAttribute("dir", S.opts.lang === "en" ? "ltr" : "rtl");
-    live.innerHTML = md(acc); live.lastElementChild && live.lastElementChild.classList.add("caret");
+    live.innerHTML = md(acc.replace(/\[\[FLAG[^\]]*\]?\]?\s*$/, "")); live.lastElementChild && live.lastElementChild.classList.add("caret");
   });
 }
 function parseJsonLoose(s) {
@@ -1119,7 +1199,9 @@ function parseJsonLoose(s) {
   if (a >= 0 && b > a) { try { return JSON.parse(s.slice(a, b + 1)); } catch (e) {} }
   return null;
 }
+const FLAG_RE = /\n?\[\[FLAG:[^\]]*\]\]\s*$/;
 function finishOut(t, title, acc, finish, blocked) {
+  const flagged = FLAG_RE.test(acc); acc = acc.replace(FLAG_RE, "");
   cancelAnimationFrame(rafP); rafP = 0;
   if (blocked || (!acc.trim() && finish && finish !== "STOP")) { errOut({ message: "ما گدرنا نكمّل هالطلب، جرّب ملف ثاني أو غيّر الطلب." }); return; }
   if (!acc.trim()) { errOut({ message: "ما رجع جواب، جرّب مرة ثانية" }); return; }
@@ -1129,14 +1211,15 @@ function finishOut(t, title, acc, finish, blocked) {
     const list = j && (t.kind === "quiz" ? j.questions : j.cards);
     if (!list || !list.length) { errOut({ message: "الجواب طلع ناقص، جرّب مرة ثانية أو قلل العدد" }); return; }
     entry.kind = t.kind; entry.data = j; entry.title = j.title || title;
-  } else { entry.kind = "md"; entry.data = acc; entry.cut = finish === "MAX_TOKENS" || finish === "STOPPED"; }
+  } else { entry.kind = "md"; entry.data = acc; entry.flag = flagged; entry.cut = finish === "MAX_TOKENS" || finish === "STOPPED"; }
   S.result = entry; saveHist(entry); showResult(entry);
 }
 function errOut(e) {
   const map = { limit: "خلصت محاولاتك لهذا اليوم. ترجع تتجدد الساعة 12 بالليل.", limit_feature: "خلصت محاولات هاي الخدمة اليوم. جرّب خدمة ثانية أو ارجع باچر.", busy: "الضغط عالي هسه، جرّب بعد دقيقة.", ip_limit: "وصلت الحد اليومي من هالشبكة.", verify: "لازم تفعّل إيميلك أول.", banned: "حسابك موقوف." };
   const msg = map[e.code] || e.message || "صار خطأ";
-  $("#outBody").innerHTML = `<div class="empty">${ic("i-warn")}<div style="color:var(--ink)">${esc(msg)}</div><button class="btn tint sm" id="errRetry">${ic("i-refresh")}جرّب مرة ثانية</button></div>`;
+  $("#outBody").innerHTML = `<div class="empty">${ic("i-warn")}<div style="color:var(--ink)">${esc(msg)}</div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center"><button class="btn tint sm" id="errRetry">${ic("i-refresh")}جرّب مرة ثانية</button><button class="btn ghost sm" id="errRep">${ic("i-warn")}بلّغ عن مشكلة</button></div></div>`;
   $("#errRetry").onclick = run;
+  $("#errRep").onclick = () => openReport({ page: S.page, err: (e.code || "") + " " + msg });
   if (e.code === "limit" || e.code === "limit_feature") { api("/api/me").then((m) => { S.me = m; renderQuota(); }).catch(() => {}); }
   toast(msg, "bad");
 }
@@ -1155,6 +1238,7 @@ function showResult(en) {
   const body = $("#outBody");
   if (en.kind === "md") {
     body.innerHTML = `<div class="md" dir="${en.lang === "en" ? "ltr" : "rtl"}">${md(en.data)}</div>` +
+      (en.flag ? `<div class="warnbox" style="border-color:rgba(242,89,106,.35)">${ic("i-shield")}<div>هذا الطلب انسجل كاشتباه غش ووصل للإدارة.</div></div>` : "") +
       (en.cut ? `<div class="warnbox">${ic("i-warn")}<div>الجواب انقطع قبل ما يكمل (طويل كلش أو انوكف). جرّب «مختصر» أو قسّم الملزمة.</div></div>` : "") +
       (en.f === "research" ? `<div class="warnbox">${ic("i-warn")}<div>هذا مساعد مو بديل. راجع كل معلومة، واعتمد على مصادر حقيقية تلگاها بنفسك، واكتب البحث بأسلوبك.</div></div>` : "");
     renderMath(body);
@@ -1282,53 +1366,65 @@ function renderMath(root) {
 const C = { msgs: LS.get("chat", []), files: [], running: null };
 const SUGG_ENG = ["اشرحلي الفرق بين الإجهاد والانفعال", "شلون أذاكر مادة صعبة بوقت قليل؟", "ساعدني أختار عنوان لبحث التخرج", "شنو أهم قوانين مقاومة المواد؟"];
 const SUGG_DES = ["شنو مبادئ التصميم الداخلي الأساسية؟", "اشرحلي نظرية الألوان بشكل بسيط", "ساعدني أختار عنوان لبحث التخرج", "شلون أوزع الإنارة بقاعة دراسية؟"];
-function chatLeftText() { const adm = S.me.user.admin, l = leftFor("chat"); $("#chatLeft").textContent = adm ? "بلا حدود" : "باقي " + l + " رسالة"; $("#chatLeft").className = "pill " + (adm ? "acc" : l > 3 ? "ok" : l > 0 ? "warn" : "bad"); }
-function openChat() { chatLeftText(); renderChat(); renderChatFiles(); setTimeout(() => { if (innerWidth > 900) $("#chatIn").focus(); }, 200); }
+const cleanFlag = (t) => String(t || "").replace(/\n?\[\[FLAG[^\]]*\]?\]?\s*$/, "");
+function chatLeftText() { const adm = S.me.user.admin, l = leftFor("chat"); $("#chatLeft").textContent = adm ? "بلا حدود" : l > 0 ? "باقيلك " + l + " رسالة اليوم" : "خلصت رسائلك اليوم"; }
+function openChat() { chatLeftText(); renderChat(); renderChatFiles(); syncSend(); setTimeout(() => { if (innerWidth > 900) $("#chatIn").focus(); }, 250); }
 function msgHTML(m, i) {
   if (m.role === "user") return `<div class="msg u">${m.att && m.att.length ? `<div class="att">${m.att.map((n) => `<span class="pill">${ic("i-clip")}${esc(n)}</span>`).join("")}</div>` : ""}${esc(m.text)}</div>`;
-  return `<div class="msg a ${m.err ? "err" : ""}"><div class="lg"><svg><use href="#i-logo"/></svg></div><div class="bd">${m.err ? `<div>${esc(m.text)}</div><div class="ma"><button data-cretry>${ic("i-refresh")}جرّب مرة ثانية</button></div>` : `${m.live && !m.text ? `<div class="status"><span class="dot"></span><span>جاي يفكر</span></div>` : `<div class="md">${md(m.text)}</div>`}${m.live ? "" : `<div class="ma"><button data-ccopy="${i}">${ic("i-copy")}نسخ</button></div>`}`}</div></div>`;
+  const body = m.err ? `<div>${esc(m.text)}</div><div class="ma"><button data-cretry>${ic("i-refresh")}جرّب مرة ثانية</button><button data-crep>${ic("i-warn")}بلّغ عن مشكلة</button></div>`
+    : (m.live && !m.text ? `<span class="typing"><i></i><i></i><i></i></span>` : `<div class="md">${md(cleanFlag(m.text))}</div>`) +
+      (m.flag ? `<div class="flagnote">${ic("i-shield")}هذا الطلب انسجل كاشتباه غش ووصل للإدارة</div>` : "") +
+      (m.live ? "" : `<div class="ma"><button data-ccopy="${i}">${ic("i-copy")}نسخ</button>${navigator.share ? `<button data-cshare="${i}">${ic("i-share")}مشاركة</button>` : ""}</div>`);
+  return `<div class="msg a ${m.err ? "err" : ""}"><div class="lg"><svg><use href="#i-logo"/></svg></div><div class="bd">${body}</div></div>`;
 }
 function renderChat() {
   const log = $("#chatLog");
   if (!C.msgs.length) {
     const des = /تصميم|فنون/.test(S.me.user.dept || "");
     log.innerHTML = `<div class="chat-empty"><div class="core"><div class="glow"></div><div class="r1"></div><div class="r2"></div><div class="r3"></div><svg><use href="#i-logo"/></svg></div><h2>شنو تريد تسأل؟</h2><p>اسأل عن أي شي بمادتك، أو أرفق ملزمة واسأل عنها.</p><div class="sugg">${(des ? SUGG_DES : SUGG_ENG).map((q) => `<button data-sugg>${esc(q)}</button>`).join("")}</div></div>`;
-    $$("[data-sugg]", log).forEach((b) => b.onclick = () => { $("#chatIn").value = b.textContent; sendChat(); });
+    $$("[data-sugg]", log).forEach((b) => b.onclick = () => { $("#chatIn").value = b.textContent; syncSend(); sendChat(); });
     return;
   }
-  log.innerHTML = C.msgs.map(msgHTML).join("");
+  log.innerHTML = C.msgs.map(msgHTML).join("") + `<button class="tobottom" id="toBottom" title="لآخر المحادثة">${ic("i-left")}</button>`;
   renderMath(log);
-  $$("[data-ccopy]", log).forEach((b) => b.onclick = () => navigator.clipboard.writeText(C.msgs[+b.dataset.ccopy].text).then(() => toast("انتسخ", "ok"), () => {}));
+  $("#toBottom").onclick = () => log.scrollTo({ top: log.scrollHeight, behavior: "smooth" });
+  $$("[data-ccopy]", log).forEach((b) => b.onclick = () => navigator.clipboard.writeText(cleanFlag(C.msgs[+b.dataset.ccopy].text)).then(() => toast("انتسخ", "ok"), () => {}));
+  $$("[data-cshare]", log).forEach((b) => b.onclick = () => navigator.share({ text: cleanFlag(C.msgs[+b.dataset.cshare].text).slice(0, 20000) }).catch(() => {}));
   $$("[data-cretry]", log).forEach((b) => b.onclick = () => { C.msgs = C.msgs.filter((m) => !m.err); sendChat(true); });
+  $$("[data-crep]", log).forEach((b) => b.onclick = () => { const m = C.msgs.find((x) => x.err); openReport({ page: "chat", err: m ? m.text : "" }); });
   log.scrollTop = log.scrollHeight;
 }
 function renderChatFiles() {
-  $("#chatFiles").innerHTML = C.files.map((f) => `<span class="chip">${ic("i-clip")}<span>${esc(f.name)}</span>${f.data ? "" : "<small>...</small>"}<button data-crm="${f.id}">${ic("i-x")}</button></span>`).join("");
-  $$("[data-crm]").forEach((b) => b.onclick = () => { const i = C.files.findIndex((x) => x.id === b.dataset.crm); if (i >= 0) C.files.splice(i, 1); renderChatFiles(); });
+  $("#chatFiles").innerHTML = C.files.map((f) => `<span class="chip">${ic("i-clip")}<span>${esc(f.name)}</span>${f.data ? "" : "<small>...</small>"}<button data-crm="${f.id}" title="شيل">${ic("i-x")}</button></span>`).join("");
+  $$("[data-crm]").forEach((b) => b.onclick = () => { const i = C.files.findIndex((x) => x.id === b.dataset.crm); if (i >= 0) C.files.splice(i, 1); renderChatFiles(); syncSend(); });
+  syncSend();
 }
+function syncSend() { const b = $("#chatSend"); if (C.running) { b.disabled = false; return; } b.disabled = !$("#chatIn").value.trim(); }
 function saveChat() { try { LS.set("chat", C.msgs.filter((m) => !m.err && !m.live).slice(-40)); } catch (e) {} }
-function chatSending(on) { $("#chatSend").querySelector("use").setAttribute("href", on ? "#i-stop" : "#i-send"); $("#chatSend").title = on ? "وكّف" : "دز"; }
+function chatSending(on) { $("#chatSend").querySelector("use").setAttribute("href", on ? "#i-stop" : "#i-send"); $("#chatSend").title = on ? "وكّف" : "دز"; syncSend(); }
 async function sendChat(retry) {
   if (C.running) { C.running.abort(); return; }
   const inp = $("#chatIn");
-  let text = inp.value.trim();
+  const text = inp.value.trim();
   if (!retry) {
     if (!text) return;
+    if (!rulesOk()) { needRules(() => sendChat()); return; }
     if (C.files.some((f) => !f.data)) return toast("انتظر شوية، الملفات بعدها تنقرا", "bad");
     if (!S.me.user.admin && leftFor("chat") <= 0) return toast("خلصت رسائلك اليوم، ترجع تتجدد الساعة 12 بالليل", "bad");
     C.msgs.push({ role: "user", text, att: C.files.map((f) => f.name) });
     inp.value = ""; autoGrow();
+    if (navigator.vibrate) try { navigator.vibrate(8); } catch (e) {}
   }
   const live = { role: "model", text: "", live: true };
   C.msgs.push(live); renderChat();
   const ac = new AbortController(); C.running = ac; chatSending(true);
-  const body = { feature: "chat", dept: S.me.user.dept, messages: C.msgs.filter((m) => !m.live && !m.err).slice(-16).map((m) => ({ role: m.role, text: m.text })), files: C.files.filter((f) => f.data).map((f) => ({ mime: f.mime, data: f.data })) };
+  const body = { feature: "chat", dept: S.me.user.dept, messages: C.msgs.filter((m) => !m.live && !m.err).slice(-16).map((m) => ({ role: m.role, text: cleanFlag(m.text) })), files: C.files.filter((f) => f.data).map((f) => ({ mime: f.mime, data: f.data })) };
+  const log = $("#chatLog");
   try {
     const r = await api("/api/run", { method: "POST", body, signal: ac.signal, raw: true });
     if (!r.ok) { let d = {}; try { d = await r.json(); } catch (e) {} const err = new Error(d.msg || "صار خطأ"); err.code = d.error; throw err; }
     const fu = r.headers.get("X-Feature-Used"); S.me.used.by.chat = fu ? +fu : (S.me.used.by.chat || 0) + 1; chatLeftText(); renderTools();
     const reader = r.body.getReader(), dec = new TextDecoder(); let buf = "", raf = 0;
-    const log = $("#chatLog");
     for (;;) {
       const { value, done } = await reader.read(); if (done) break;
       buf += dec.decode(value, { stream: true }); let i;
@@ -1337,12 +1433,18 @@ async function sendChat(retry) {
         if (!line.startsWith("data:")) continue;
         try { const j = JSON.parse(line.slice(5)); const c = j.candidates && j.candidates[0]; if (c && c.content && c.content.parts) live.text += c.content.parts.filter((p) => !p.thought && p.text).map((p) => p.text).join(""); } catch (e) {}
       }
-      if (!raf) raf = requestAnimationFrame(() => { raf = 0; const last = log.lastElementChild; if (last) { const nearEnd = log.scrollHeight - log.scrollTop - log.clientHeight < 120; last.outerHTML = msgHTML(live, C.msgs.length - 1); if (nearEnd) log.scrollTop = log.scrollHeight; } });
+      if (!raf) raf = requestAnimationFrame(() => {
+        raf = 0; const node = log.querySelector(".msg:last-of-type"); if (!node) return;
+        const near = log.scrollHeight - log.scrollTop - log.clientHeight < 140;
+        const bd = node.querySelector(".bd"); if (bd) bd.innerHTML = `<div class="md">${md(cleanFlag(live.text))}</div>`;
+        if (near) log.scrollTop = log.scrollHeight;
+      });
     }
     if (!live.text.trim()) throw new Error("ما رجع جواب، جرّب مرة ثانية");
+    live.flag = /\[\[FLAG:/.test(live.text); live.text = cleanFlag(live.text);
     delete live.live;
   } catch (e) {
-    if (e.name === "AbortError") { if (live.text.trim()) delete live.live; else C.msgs.pop(); }
+    if (e.name === "AbortError") { if (live.text.trim()) { live.text = cleanFlag(live.text); delete live.live; } else C.msgs.pop(); }
     else {
       C.msgs.pop();
       const map = { limit_feature: "خلصت رسائلك اليوم، ترجع تتجدد الساعة 12 بالليل", busy: "الضغط عالي هسه، جرّب بعد دقيقة", feature_off: "الدردشة متوقفة هسه" };
@@ -1352,13 +1454,118 @@ async function sendChat(retry) {
     C.running = null; chatSending(false); saveChat(); renderChat();
   }
 }
-function autoGrow() { const t = $("#chatIn"); t.style.height = "auto"; t.style.height = Math.min(160, t.scrollHeight + 2) + "px"; }
-$("#chatIn").addEventListener("input", autoGrow);
-$("#chatIn").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && innerWidth > 900) { e.preventDefault(); sendChat(); } });
+function autoGrow() { const t = $("#chatIn"); t.style.height = "auto"; t.style.height = Math.min(140, t.scrollHeight) + "px"; }
+$("#chatIn").addEventListener("input", () => { autoGrow(); syncSend(); });
+$("#chatIn").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && innerWidth > 900) { e.preventDefault(); sendChat(); } });
+$("#chatSend").addEventListener("pointerdown", (e) => e.preventDefault()); // يخلي الكيبورد مفتوح
 $("#chatSend").onclick = () => sendChat();
 $("#chatAtt").onclick = () => $("#chatFileIn").click();
 $("#chatFileIn").onchange = () => { addFiles($("#chatFileIn").files, C.files, renderChatFiles); $("#chatFileIn").value = ""; };
-$("#chatNew").onclick = () => { if (C.running) C.running.abort(); C.msgs = []; C.files.length = 0; saveChat(); renderChat(); renderChatFiles(); };
+$("#chatNew").onclick = () => { if (C.running) C.running.abort(); if (C.msgs.length && !confirm("تبدي محادثة جديدة؟")) return; C.msgs = []; C.files.length = 0; saveChat(); renderChat(); renderChatFiles(); };
+$("#chatLog").addEventListener("scroll", () => { const l = $("#chatLog"), b = $("#toBottom"); if (b) b.classList.toggle("on", l.scrollHeight - l.scrollTop - l.clientHeight > 300); }, { passive: true });
+// الكيبورد بالموبايل: نخلي الدردشة بحجم الشاشة الظاهرة
+(function vv() {
+  const vp = window.visualViewport; if (!vp) return;
+  const upd = () => {
+    const r = document.documentElement.style;
+    r.setProperty("--vvh", vp.height + "px"); r.setProperty("--vvt", vp.offsetTop + "px");
+    document.body.classList.toggle("kb", innerHeight - vp.height > 120);
+    if (S.page === "chat" && document.activeElement === $("#chatIn")) { const l = $("#chatLog"); l.scrollTop = l.scrollHeight; }
+  };
+  vp.addEventListener("resize", upd); vp.addEventListener("scroll", upd); upd();
+})();
+
+// التنويه
+const rulesOk = () => !!LS.get("rulesOk", false);
+function needRules(next) {
+  if (rulesOk()) { next(); return; }
+  openSheet(`<h2>قبل ما تبدي</h2>
+   <ul class="rules">
+    <li>${ic("i-bulb")}<span>الموقع للدراسة: تلخيص، شرح، أسئلة مراجعة، ومساعدة بالبحوث.</span></li>
+    <li>${ic("i-shield")}<span><b>ممنوع استخدامه للغش بالامتحانات.</b> أي محاولة غش تنرصد ويوصل اسمك للإدارة، وممكن يتبلغ بيها إدارة الكلية.</span></li>
+    <li>${ic("i-warn")}<span>الأجوبة ممكن تغلط أحياناً، راجع المعلومات المهمة من ملزمتك.</span></li>
+   </ul>
+   <button class="btn pri block" id="rulesOkBtn">فهمت وأوافق</button>`);
+  $("#rulesOkBtn").onclick = () => { LS.set("rulesOk", true); closeSheet(); setTimeout(next, 250); };
+}
+
+// تنصيب التطبيق
+let installEvt = null;
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installEvt = e; });
+window.addEventListener("appinstalled", () => { installEvt = null; closeSheet(); toast("تنصّب التطبيق", "ok"); });
+const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function maybeInstall() {
+  if (isStandalone() || sessionStorage.getItem("ams.installAsked") || $("#ov").classList.contains("on")) return;
+  sessionStorage.setItem("ams.installAsked", "1");
+  openInstall(false);
+}
+function openInstall(fromMenu) {
+  if (isStandalone()) { toast("التطبيق متنصّب", "ok"); return; }
+  const shareIco = `<svg class="i" style="color:var(--info)"><use href="#i-share"/></svg>`;
+  let body;
+  if (installEvt) body = `<p class="muted" style="margin:0 0 14px">نصّب التطبيق على جهازك حتى يفتح بسرعة من الشاشة الرئيسية مثل أي تطبيق، وبدون شريط المتصفح.</p><button class="btn pri block" id="instGo">${ic("i-up")}نصّب هسه</button>`;
+  else if (isIOS()) body = `<p class="muted" style="margin:0 0 10px">بالآيفون التنصيب يصير من المتصفح نفسه، 3 خطوات بس:</p>
+    <div class="steps"><div class="st"><span class="nb">1</span>${shareIco}<span>دوس زر <b>المشاركة</b>، بسفاري تلگاه جوة بنص الشريط</span></div>
+    <div class="st"><span class="nb">2</span><svg class="i" style="color:var(--info)"><use href="#i-plus"/></svg><span>انزل واختار <b>إضافة إلى الشاشة الرئيسية</b></span></div>
+    <div class="st"><span class="nb">3</span><svg class="i" style="color:var(--info)"><use href="#i-home"/></svg><span>دوس <b>إضافة</b>، وافتح الموقع من أيقونته</span></div></div>`;
+  else body = `<p class="muted" style="margin:0 0 10px">افتح قائمة المتصفح (النقاط الثلاث) واختار <b>تثبيت التطبيق</b> أو <b>إضافة إلى الشاشة الرئيسية</b>.</p>`;
+  openSheet(`<h2>نصّب تطبيق AM STUDY <button class="ibtn" onclick="closeSheet()">${ic("i-x")}</button></h2>${body}<button class="btn ghost block" style="margin-top:8px" onclick="closeSheet()">بعدين</button>`);
+  const g = $("#instGo"); if (g) g.onclick = async () => { const ev = installEvt; if (!ev) return; ev.prompt(); try { await ev.userChoice; } catch (e) {} installEvt = null; closeSheet(); };
+}
+
+// البلاغات
+function openReport(ctx) {
+  ctx = ctx || {};
+  openSheet(`<h2>بلّغ عن مشكلة <button class="ibtn" onclick="closeSheet()">${ic("i-x")}</button></h2>
+   <p class="muted" style="margin:-4px 0 10px;font-size:13.5px">اكتب شنو صار وياك، والبلاغ يوصل للإدارة مباشرة.</p>
+   <textarea class="inp" id="repMsg" rows="4" maxlength="1000" placeholder="مثلاً: رفعت ملزمة وطلعلي خطأ"></textarea>
+   ${ctx.err ? `<div class="warnbox" style="margin:10px 0 0">${ic("i-info")}<div style="font-size:12.5px">ينضاف للبلاغ: ${esc(ctx.err)}</div></div>` : ""}
+   <button class="btn pri block" id="repSend" style="margin-top:12px">دز البلاغ</button>`);
+  setTimeout(() => $("#repMsg").focus(), 300);
+  $("#repSend").onclick = async () => {
+    const msg = $("#repMsg").value.trim(); if (msg.length < 3) { shakeInp($("#repMsg")); return; }
+    $("#repSend").disabled = true;
+    const info = [ctx.err ? "خطأ: " + ctx.err : "", "الصفحة: " + (ctx.page || S.page), "النسخة: " + $('meta[name="app-build"]').content, "الجهاز: " + (isIOS() ? "iOS" : /android/i.test(navigator.userAgent) ? "Android" : "كمبيوتر") + (isStandalone() ? " (تطبيق)" : " (متصفح)")].filter(Boolean).join("\n");
+    try { await api("/api/report", { method: "POST", body: { msg, page: ctx.page || S.page, ctx: info } }); closeSheet(); toast("وصل البلاغ، شكراً إلك", "ok"); }
+    catch (e) { $("#repSend").disabled = false; toast(e.message, "bad"); }
+  };
+}
+const repCount = () => S.me && S.me.reportsNew ? (S.me.reportsNew.bug || 0) + (S.me.reportsNew.cheat || 0) : 0;
+function renderRepBadges() {
+  const n = repCount();
+  const b = $('#sideNav [data-go="admin"]');
+  if (b) { const old = b.querySelector(".nbadge"); if (old) old.remove(); if (n) b.insertAdjacentHTML("beforeend", `<span class="nbadge">${n}</span>`); }
+}
+const R = { kind: "bug", done: false, list: [] };
+async function loadReports() {
+  $("#rnBug").textContent = S.me.reportsNew ? "(" + (S.me.reportsNew.bug || 0) + ")" : ""; $("#rnCheat").textContent = S.me.reportsNew ? "(" + (S.me.reportsNew.cheat || 0) + ")" : "";
+  $$("#rTabs [data-rk]").forEach((b) => b.classList.toggle("on", b.dataset.rk === R.kind));
+  $("#rDone").classList.toggle("tint", R.done); $("#rDone").textContent = R.done ? "الجديدة" : "المنتهية";
+  $("#rHint").hidden = R.kind !== "cheat";
+  $("#rList").innerHTML = `<p class="faint">جاي يحمّل</p>`;
+  try { const r = await api("/api/admin/reports?kind=" + R.kind + "&status=" + (R.done ? "done" : "new")); R.list = r.reports; renderReports(); }
+  catch (e) { $("#rList").innerHTML = `<p class="faint">${esc(e.message)}</p>`; }
+}
+function renderReports() {
+  if (!R.list.length) { $("#rList").innerHTML = `<p class="faint" style="margin:0">${R.done ? "ماكو بلاغات منتهية" : "ماكو بلاغات جديدة"}</p>`; return; }
+  $("#rList").innerHTML = R.list.map((x) => {
+    let q = ""; if (x.kind === "cheat") { try { const c = JSON.parse(x.ctx || "{}"); q = `<div class="rq"><b>سؤال الطالب (${esc(FNAMES[c.feature] || c.feature || "")}${c.files ? "، " + c.files + " ملف" : ""}):</b>\n${esc(c.q || "")}</div>`; } catch (e) {} }
+    else if (x.ctx) q = `<div class="rq">${esc(x.ctx)}</div>`;
+    return `<div class="rep ${x.kind}" data-rid="${x.id}"><div class="rh"><div class="av" style="border-color:${x.banned ? "var(--bad)" : "var(--accent)"}">${esc(initials(x.name || x.email || "?"))}</div><div class="t"><b>${esc(x.name || "-")}${x.dept ? " ، " + esc(x.dept) : ""} ${x.banned ? `<span class="pill bad">موقوف</span>` : ""}</b><small>${esc(x.email || "")}</small></div><span class="num faint" style="font-size:11.5px;white-space:nowrap">${fdate(x.ts)} ${ftime(x.ts)}</span></div>
+      <div class="rm">${x.kind === "cheat" ? "<b>سبب الاشتباه:</b> " : ""}${esc(x.msg || "")}</div>${q}
+      <div class="ra"><button class="btn tint sm" data-rdone>${R.done ? "رجّعه جديد" : "تم"}</button>${x.kind === "cheat" && !x.banned ? `<button class="btn ghost sm" data-rban>وكّف الطالب</button>` : ""}<button class="btn ghost sm" data-rdel>${ic("i-trash")}احذف</button></div></div>`;
+  }).join("");
+  $$("#rList [data-rid]").forEach((el) => {
+    const x = R.list.find((y) => String(y.id) === el.dataset.rid);
+    const after = async () => { try { S.me = await api("/api/me"); renderQuota(); } catch (e) {} loadReports(); };
+    $("[data-rdone]", el).onclick = async () => { try { await api("/api/admin/report", { method: "POST", body: { id: x.id, status: R.done ? "new" : "done" } }); after(); } catch (e) { toast(e.message, "bad"); } };
+    $("[data-rdel]", el).onclick = async () => { if (!confirm("تحذف البلاغ؟")) return; try { await api("/api/admin/report", { method: "POST", body: { id: x.id, del: true } }); after(); } catch (e) { toast(e.message, "bad"); } };
+    const bb = $("[data-rban]", el); if (bb) bb.onclick = async () => { if (!confirm("توكّف حساب " + (x.name || x.email) + "؟")) return; try { await api("/api/admin/user", { method: "POST", body: { uid: x.uid, banned: true } }); toast("انوكف الحساب", "ok"); loadReports(); } catch (e) { toast(e.message, "bad"); } };
+  });
+}
+$("#rTabs").onclick = (e) => { const b = e.target.closest("[data-rk]"); if (!b) return; R.kind = b.dataset.rk; loadReports(); };
+$("#rDone").onclick = () => { R.done = !R.done; loadReports(); };
 
 // السجل
 function saveHist(en) { S.hist = [en, ...S.hist.filter((x) => x.id !== en.id)].slice(0, 40); try { LS.set("hist", S.hist); } catch (e) { S.hist = S.hist.slice(0, 15); LS.set("hist", S.hist); } }
@@ -1389,13 +1596,19 @@ $("#hSearch").oninput = renderHistory;
 $("#hClear").onclick = () => { if (!S.hist.length) return; if (confirm("تمسح كل السجل؟")) { S.hist = []; LS.set("hist", []); renderHistory(); } };
 
 // الشيتات
-function openSheet(html) { $("#sheet").innerHTML = `<div class="grab"></div>` + html; $("#ov").classList.add("on"); }
-function closeSheet() { $("#ov").classList.remove("on"); }
+function openSheet(html) { $("#sheet").innerHTML = `<div class="grab"></div>` + html; $("#sheet").style.transform = ""; $("#ov").classList.add("on"); document.body.classList.add("noscroll"); }
+function closeSheet() { $("#ov").classList.remove("on"); document.body.classList.remove("noscroll"); }
+(function sheetSwipe() {
+  const sh = $("#sheet"); let y0 = null, dy = 0;
+  sh.addEventListener("touchstart", (e) => { if (sh.scrollTop > 0 || $("#ov").dataset.lock) { y0 = null; return; } y0 = e.touches[0].clientY; dy = 0; sh.style.transition = "none"; }, { passive: true });
+  sh.addEventListener("touchmove", (e) => { if (y0 == null) return; dy = Math.max(0, e.touches[0].clientY - y0); if (dy > 0) sh.style.transform = "translateY(" + dy + "px)"; }, { passive: true });
+  sh.addEventListener("touchend", () => { if (y0 == null) return; sh.style.transition = ""; sh.style.transform = ""; if (dy > 90) closeSheet(); y0 = null; });
+})();
 $("#ov").onclick = (e) => { if (e.target.id === "ov" && !$("#ov").dataset.lock) closeSheet(); };
 function openMore() {
   const items = [["quiz", "i-quiz", "أسئلة امتحانية"], ["cards", "i-cards", "بطاقات مراجعة"], ["explain", "i-bulb", "اشرحلي"], ["solve", "i-calc", "حل مسائل"], ["research", "i-res", "مساعد البحث"]];
-  if (S.me.user.admin) items.push(["admin", "i-shield", "لوحة الأدمن"]);
-  openSheet(`<h2>المزيد <button class="ibtn" onclick="closeSheet()">${ic("i-x")}</button></h2><div class="mlist">${items.map(([id, i, l]) => `<button data-go="${id}">${ic(i)}<span>${l}</span></button>`).join("")}<button data-act="settings">${ic("i-gear")}<span>الإعدادات</span></button></div>`);
+  if (S.me.user.admin) items.push(["admin", "i-shield", "لوحة الأدمن" + (repCount() ? " (" + repCount() + ")" : "")]);
+  openSheet(`<h2>المزيد <button class="ibtn" onclick="closeSheet()">${ic("i-x")}</button></h2><div class="mlist">${items.map(([id, i, l]) => `<button data-go="${id}">${ic(i)}<span>${l}</span></button>`).join("")}<button data-act="settings">${ic("i-gear")}<span>الإعدادات</span></button><button data-act="report">${ic("i-warn")}<span>بلّغ عن مشكلة</span></button>${isStandalone() ? "" : `<button data-act="install">${ic("i-up")}<span>نصّب التطبيق</span></button>`}</div>`);
 }
 function openSettings() {
   const mode = getMode(), acc = LS.get("accentHex", "#ec1c32"), u = S.me.user;
@@ -1407,6 +1620,7 @@ function openSettings() {
    <div class="opt"><span>الوضع</span><div class="seg" id="stMode">${[["dark", "داكن"], ["light", "فاتح"], ["auto", "حسب الجهاز"]].map(([v, l]) => `<button data-v="${v}" class="${mode === v ? "on" : ""}">${l}</button>`).join("")}</div></div>
    <div class="opt"><span>اللون</span><div class="swatches" id="stSw">${sw.map((c) => `<button data-c="${c}" style="background:${c}" class="${c === acc ? "on" : ""}"></button>`).join("")}<input type="color" id="stCustom" value="${acc}" style="width:34px;height:34px;border:0;padding:0;background:none;border-radius:50%"></div></div>
    <button class="btn pri block" id="stSave" style="margin-top:6px">احفظ</button>
+   <div style="display:flex;gap:8px;margin-top:8px"><button class="btn ghost" style="flex:1" data-act="report">${ic("i-warn")}بلّغ عن مشكلة</button>${isStandalone() ? "" : `<button class="btn ghost" style="flex:1" data-act="install">${ic("i-up")}نصّب التطبيق</button>`}</div>
    <button class="btn ghost block" id="stOut" style="margin-top:8px">${ic("i-out")}تسجيل خروج</button>`);
   $("#stMode").onclick = (e) => { const b = e.target.closest("button"); if (!b) return; setMode(b.dataset.v); $$("#stMode button").forEach((x) => x.classList.toggle("on", x === b)); };
   $("#stSw").onclick = (e) => { const b = e.target.closest("[data-c]"); if (!b) return; applyAccent(b.dataset.c); $$("#stSw [data-c]").forEach((x) => x.classList.toggle("on", x === b)); };
@@ -1428,7 +1642,7 @@ function openDept(force) {
   $("#dOther").oninput = () => { if ($("#dOther").value.trim()) { sel = ""; $$("[data-d]").forEach((x) => x.classList.remove("on")); } };
   $("#dSave").onclick = async () => {
     const d = $("#dOther").value.trim() || sel; if (!d) return toast("اختار قسمك", "bad");
-    try { await api("/api/profile", { method: "POST", body: { name: S.me.user.name, dept: d } }); S.me.user.dept = d; delete $("#ov").dataset.lock; closeSheet(); renderUser(); if (S.tool && TOOLS[S.page]) renderOpts(); toast("انحفظ القسم", "ok"); }
+    try { await api("/api/profile", { method: "POST", body: { name: S.me.user.name, dept: d } }); S.me.user.dept = d; const wasForced = !!$("#ov").dataset.lock; delete $("#ov").dataset.lock; closeSheet(); renderUser(); if (wasForced) setTimeout(() => maybeInstall(), 400); if (S.tool && TOOLS[S.page]) renderOpts(); toast("انحفظ القسم", "ok"); }
     catch (e) { toast(e.message, "bad"); }
   };
 }
@@ -1440,7 +1654,7 @@ async function loadAdmin() {
   $("#aStats").innerHTML = `<div class="card stat"><div class="k">جاي يحمّل</div><div class="v">-</div></div>`;
   try {
     const [o, s] = await Promise.all([api("/api/admin/overview"), api("/api/admin/settings")]);
-    A.settings = s.settings; A.last = o; renderAdmin(o); renderASettings(); A.off = 0; loadUsers(true);
+    A.settings = s.settings; A.last = o; renderAdmin(o); renderASettings(); A.off = 0; loadUsers(true); loadReports();
   } catch (e) { toast(e.message, "bad"); }
 }
 function renderAdmin(o) {
